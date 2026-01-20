@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Brazil Adventure 🇧🇷 | Jan-Feb 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Music Toggle -->
+    <button class="music-toggle" id="musicToggle">
+        <span class="music-icon">🎵</span>
+    </button>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title animate-fade-in">My Brazilian Adventure</h1>
+            <p class="hero-subtitle animate-fade-in-delay">35 Days of Nature, Food & Culture</p>
+            <p class="hero-dates">January 21 - February 24, 2026</p>
+            <div class="hero-scroll">
+                <span>Scroll to explore</span>
+                <div class="scroll-arrow">↓</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-content">
+            <div class="nav-logo">🇧🇷 Brazil 2026</div>
+            <ul class="nav-links">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#itinerary">Itinerary</a></li>
+                <li><a href="#food">Food Guide</a></li>
+                <li><a href="#tips">Travel Tips</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Overview Section -->
+    <section class="overview" id="overview">
+        <div class="container">
+            <h2 class="section-title">Journey Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-number">35</div>
+                    <div class="stat-label">Days</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏙️</div>
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Cities</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌴</div>
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Nature Spots</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🍽️</div>
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Amazing Food</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Itinerary Section -->
+    <section class="itinerary" id="itinerary">
+        <div class="container">
+            <h2 class="section-title">My Itinerary</h2>
+
+            <!-- Week 1: São Paulo & Rio -->
+            <div class="week-section">
+                <h3 class="week-title">Week 1: São Paulo & Rio de Janeiro</h3>
+                <p class="week-dates">January 21-27, 2026</p>
+
+                <div class="day-card" data-sound="city">
+                    <div class="day-header">
+                        <span class="day-number">Day 1-3</span>
+                        <span class="location">📍 São Paulo</span>
+                    </div>
+                    <div class="day-content">
+                        <h4>Arrival & City Exploration</h4>
+                        <div class="activity-tags">
+                            <span class="tag tag-city">City</span>
+                            <span class="tag tag-food">Food</span>
+                        </div>
+                        <ul class="activity-list">
+                            <li>🏙️ Explore Avenida Paulista and MASP</li>
+                            <li>🌳 Visit Ibirapuera Park</li>
+                            <li>🍕 Try authentic Brazilian pizza at night</li>
+                            <li>🍹 Experience São Paulo's nightlife in Vila Madalena</li>
+                            <li>🥘 Lunch at Mercado Municipal - try mortadella sandwich</li>
+                        </ul>
+                        <div class="food-highlight">
+                            <strong>Must-Try:</strong> Feijoada, Pastel, Coxinha
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card" data-sound="ocean">
+                    <div class="day-header">
+                        <span class="day-number">Day 4-7</span>
+                        <span class="location">📍 Rio de Janeiro</span>
+                    </div>
+                    <div class="day-content">
+                        <h4>Beaches, Mountains & Samba</h4>
+                        <div class="activity-tags">
+                            <span class="tag tag-nature">Nature</span>
+                            <span class="tag tag-beach">Beach</span>
+                            <span class="tag tag-culture">Culture</span>
+                        </div>
+                        <ul class="activity-list">
+                            <li>🗿 Sunrise at Christ the Redeemer</li>
+                            <li>🏖️ Copacabana and Ipanema beaches</li>
+                            <li>🚡 Cable car to Sugarloaf Mountain</li>
+                            <li>🌿 Hike through Tijuca Forest (urban rainforest!)</li>
+                            <li>🎭 Lapa neighborhood for samba and nightlife</li>
+                            <li>🥥 Fresh coconut water on the beach</li>
+                        </ul>
+                        <div class="food-highlight">
+                            <strong>Must-Try:</strong> Açaí bowl, Moqueca, Caipirinha, Churrasco
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 2: Iguazu Falls & Pantanal -->
+            <div class="week-section">
+                <h3 class="week-title">Week 2: Iguazu Falls & Pantanal</h3>
+                <p class="week-dates">January 28 - February 3, 2026</p>
+
+                <div class="day-card" data-sound="waterfall">
+                    <div class="day-header">
+                        <span class="day-number">Day 8-10</span>
+                        <span class="location">📍 Foz do Iguaçu</span>
+                    </div>
+                    <div class="day-content">
+                        <h4>Iguazu Falls - Nature's Masterpiece</h4>
+                        <div class="activity-tags">
+                            <span class="tag tag-nature">Nature</span>
+                            <span class="tag tag-adventure">Adventure</span>
+                        </div>
+                        <ul class="activity-list">
+                            <li>💦 Brazilian side of Iguazu Falls</li>
+                            <li>🇦🇷 Argentine side (even more trails!)</li>
+                            <li>🚤 Boat tour under the falls - get soaked!</li>
+                            <li>🦜 Bird Park - toucans and macaws</li>
+                            <li>🌅 Sunset viewpoint</li>
+                        </ul>
+                        <div class="food-highlight">
+                            <strong>Must-Try:</strong> Churrasco rodizio, Pão de queijo
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card" data-sound="jungle">
+                    <div class="day-header">
+                        <span class="day-number">Day 11-14</span>
+                        <span class="location">📍 Pantanal</span>
+                    </div>
+                    <div class="day-content">
+                        <h4>Wildlife Paradise</h4>
+                        <div class="activity-tags">
+                            <span class="tag tag-nature">Nature</span>
+                            <span class="tag tag-wildlife">Wildlife</span>
+                        </div>
+                        <ul class="activity-list">
+                            <li>🐆 Safari to spot jaguars</li>
+                            <li>🐊 Caiman watching at night</li>
+                            <li>🦜 Hundreds of bird species</li>
+                            <li>🐴 Horseback riding through wetlands</li>
+                            <li>🌅 Incredible sunrise photography</li>
+                            <li>🎣 Piranha fishing</li>
+                        </ul>
+                        <div class="food-highlight">
+                            <strong>Must-Try:</strong> Local fish dishes, Pantanal beef
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 3-4: Amazon & Northeast Coast -->
+            <div class="week-section">
+                <h3 class="week-title">Week 3-4: Amazon Rainforest & Bahia</h3>
+                <p class="week-dates">February 4-17, 2026</p>
+
+                <div class="day-card" data-sound="rainforest">
+                    <div class="day-header">
+                        <span class="day-number">Day 15-19</span>
+                        <span class="location">📍 Manaus & Amazon</span>
+                    </div>
+                    <div class="day-content">
+                        <h4>Deep in the Rainforest</h4>
+                        <div class="activity-tags">
+                            <span class="tag tag-nature">Nature</span>
+                            <span class="tag tag-adventure">Adventure</span>
+                        </div>
+                        <ul class="activity-list">
+                            <li>🌳 Amazon jungle lodge stay (3 nights)</li>
+                            <li>🛶 Canoe through flooded forests</li>
+                            <li>🐬 Pink river dolphin watching</li>
+                            <li>🎣 Piranha fishing</li>
+                            <li>🌙 Night wildlife spotting</li>
+                            <li>🏛️ Visit Teatro Amazonas in Manaus</li>
+                            <li>🌊 Meeting of the Waters phenomenon</li>
+                        </ul>
+                        <div class="food-highlight">
+                            <strong>Must-Try:</strong> Tacacá, Pirarucu fish, Cupuaçu juice, Açaí (authentic version!)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card" data-sound="ocean">
+                    <div class="day-header">
+                        <span class="day-number">Day 20-28</span>
+                        <span class="location">📍 Salvador & Bahia Coast</span>
+                    </div>
+                    <div class="day-content">
+                        <h4>Afro-Brazilian Culture & Paradise Beaches</h4>
+                        <div class="activity-tags">
+                            <span class="tag tag-beach">Beach</span>
+                            <span class="tag tag-culture">Culture</span>
+                            <span class="tag tag-food">Food</span>
+                        </div>
+                        <ul class="activity-list">
+                            <li>🏛️ Historic Pelourinho district (UNESCO site)</li>
+                            <li>🥁 Capoeira performance and classes</li>
+                            <li>🏖️ Praia do Forte - turtle sanctuary</li>
+                            <li>🥥 Morro de São Paulo - no cars, pure paradise</li>
+                            <li>🌅 Beach hopping along the Coconut Coast</li>
+                            <li>🎉 Experience Bahian culture and music</li>
+                        </ul>
+                        <div class="food-highlight">
+                            <strong>Must-Try:</strong> Acarajé, Moqueca Baiana, Vatapá, Bobó de Camarão
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 5: Back to São Paulo -->
+            <div class="week-section">
+                <h3 class="week-title">Week 5: Final Days</h3>
+                <p class="week-dates">February 18-24, 2026</p>
+
+                <div class="day-card" data-sound="city">
+                    <div class="day-header">
+                        <span class="day-number">Day 29-35</span>
+                        <span class="location">📍 São Paulo & Departure</span>
+                    </div>
+                    <div class="day-content">
+                        <h4>Last Adventures & Goodbyes</h4>
+                        <div class="activity-tags">
+                            <span class="tag tag-city">City</span>
+                            <span class="tag tag-food">Food</span>
+                            <span class="tag tag-culture">Culture</span>
+                        </div>
+                        <ul class="activity-list">
+                            <li>🏖️ Day trip to beaches near São Paulo (Ubatuba or Ilhabela)</li>
+                            <li>🍽️ Fine dining in São Paulo</li>
+                            <li>🛍️ Last minute shopping and souvenirs</li>
+                            <li>☕ Best coffee in Brazil</li>
+                            <li>📸 Photo review and backup</li>
+                            <li>🎭 Final night out in Vila Madalena</li>
+                            <li>✈️ Departure day - farewell Brazil!</li>
+                        </ul>
+                        <div class="food-highlight">
+                            <strong>Final Food Tour:</strong> Hit your favorite spots one more time!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Guide Section -->
+    <section class="food-guide" id="food">
+        <div class="container">
+            <h2 class="section-title">Brazilian Food Guide 🍽️</h2>
+            <p class="section-subtitle">Must-try dishes on your journey</p>
+
+            <div class="food-grid">
+                <div class="food-card" data-sound="yum">
+                    <div class="food-emoji">🍖</div>
+                    <h4>Churrasco</h4>
+                    <p>Brazilian BBQ - endless meat on skewers brought to your table</p>
+                </div>
+                <div class="food-card" data-sound="yum">
+                    <div class="food-emoji">🥘</div>
+                    <h4>Feijoada</h4>
+                    <p>Black bean stew with pork - Brazil's national dish</p>
+                </div>
+                <div class="food-card" data-sound="yum">
+                    <div class="food-emoji">🥥</div>
+                    <h4>Açaí Bowl</h4>
+                    <p>Authentic Amazonian superfruit - thicker than you think!</p>
+                </div>
+                <div class="food-card" data-sound="yum">
+                    <div class="food-emoji">🍤</div>
+                    <h4>Moqueca</h4>
+                    <p>Coconut seafood stew from Bahia - heavenly!</p>
+                </div>
+                <div class="food-card" data-sound="yum">
+                    <div class="food-emoji">🧆</div>
+                    <h4>Acarajé</h4>
+                    <p>Deep-fried black-eyed pea fritters with shrimp</p>
+                </div>
+                <div class="food-card" data-sound="yum">
+                    <div class="food-emoji">🧀</div>
+                    <h4>Pão de Queijo</h4>
+                    <p>Cheese bread - addictive warm cheesy balls</p>
+                </div>
+                <div class="food-card" data-sound="yum">
+                    <div class="food-emoji">🍹</div>
+                    <h4>Caipirinha</h4>
+                    <p>Brazil's signature cocktail with cachaça and lime</p>
+                </div>
+                <div class="food-card" data-sound="yum">
+                    <div class="food-emoji">🥟</div>
+                    <h4>Pastel</h4>
+                    <p>Crispy fried pastry with various fillings</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Tips Section -->
+    <section class="tips" id="tips">
+        <div class="container">
+            <h2 class="section-title">Travel Tips 🎒</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">💰</div>
+                    <h4>Currency</h4>
+                    <p>Brazilian Real (BRL). Credit cards widely accepted in cities, bring cash for smaller towns.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🗣️</div>
+                    <h4>Language</h4>
+                    <p>Portuguese! English is limited. Learn basic phrases: "Obrigado/a", "Por favor", "Quanto custa?"</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">☀️</div>
+                    <h4>Weather</h4>
+                    <p>Summer season! Hot & humid. Pack light, breathable clothes and LOTS of sunscreen.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🦟</div>
+                    <h4>Health</h4>
+                    <p>Yellow fever vaccine recommended. Bring insect repellent for Amazon and Pantanal.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">📱</div>
+                    <h4>Connectivity</h4>
+                    <p>Get a local SIM card. TIM and Vivo have good coverage. Free WiFi in most hotels.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🚕</div>
+                    <h4>Transportation</h4>
+                    <p>Uber works great in cities. Book domestic flights in advance - Brazil is HUGE!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <h3>Ready for the Adventure!</h3>
+                <p>🇧🇷 35 Days in Brazil | January 21 - February 24, 2026</p>
+                <div class="social-share">
+                    <p>Share this itinerary:</p>
+                    <button class="share-btn" onclick="shareWebsite()">📤 Share</button>
+                    <button class="copy-btn" onclick="copyLink()">🔗 Copy Link</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Audio elements -->
+    <audio id="bgMusic" loop>
+        <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=" type="audio/wav">
+    </audio>
+
+    <audio id="soundCity" src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="></audio>
+    <audio id="soundOcean" src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="></audio>
+    <audio id="soundWaterfall" src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="></audio>
+    <audio id="soundJungle" src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="></audio>
+    <audio id="soundRainforest" src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="></audio>
+    <audio id="soundYum" src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
