@@ -58,70 +58,143 @@ function initNavbar() {
 }
 
 // ============================================
-// BACKGROUND MUSIC
+// BACKGROUND MUSIC - BRAZILIAN SAMBA STYLE
 // ============================================
 
 function initMusicToggle() {
     const musicToggle = document.getElementById('musicToggle');
-    const bgMusic = document.getElementById('bgMusic');
 
-    // Create a simple tone for background music using Web Audio API
-    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    let oscillator = null;
-    let gainNode = null;
+    let audioContext = null;
+    let masterGain = null;
+    let sambaInterval = null;
+    let bossaNovaInterval = null;
 
     musicToggle.addEventListener('click', function() {
         if (!musicPlaying) {
             // Start background music
-            startBackgroundMusic(audioContext);
+            startBrazilianMusic();
             musicToggle.classList.add('playing');
             musicPlaying = true;
-            showNotification('🎵 Music On');
+            showNotification('🎵 Samba On! 🇧🇷');
         } else {
             // Stop background music
-            stopBackgroundMusic();
+            stopBrazilianMusic();
             musicToggle.classList.remove('playing');
             musicPlaying = false;
             showNotification('🔇 Music Off');
         }
     });
 
-    function startBackgroundMusic(context) {
+    function startBrazilianMusic() {
         try {
-            // Create a gentle ambient sound
-            oscillator = context.createOscillator();
-            gainNode = context.createGain();
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            masterGain = audioContext.createGain();
+            masterGain.gain.setValueAtTime(0.08, audioContext.currentTime);
+            masterGain.connect(audioContext.destination);
 
-            oscillator.type = 'sine';
-            oscillator.frequency.setValueAtTime(220, context.currentTime); // A3 note
+            // Bossa nova chord progression
+            const bossaNovaChords = [
+                [261.63, 329.63, 392.00], // C major
+                [293.66, 369.99, 440.00], // D minor
+                [246.94, 311.13, 369.99], // G major
+                [261.63, 329.63, 392.00]  // C major
+            ];
 
-            gainNode.gain.setValueAtTime(0.05, context.currentTime); // Very low volume
+            let chordIndex = 0;
 
-            oscillator.connect(gainNode);
-            gainNode.connect(context.destination);
-
-            oscillator.start();
-
-            // Add some variation
-            setInterval(() => {
-                if (musicPlaying && oscillator) {
-                    const frequencies = [220, 246.94, 293.66, 329.63]; // A, B, D, E
-                    const randomFreq = frequencies[Math.floor(Math.random() * frequencies.length)];
-                    oscillator.frequency.setValueAtTime(randomFreq, context.currentTime);
+            // Play chords in bossa nova rhythm
+            bossaNovaInterval = setInterval(() => {
+                if (musicPlaying) {
+                    playChord(bossaNovaChords[chordIndex], audioContext, masterGain, 0.6);
+                    chordIndex = (chordIndex + 1) % bossaNovaChords.length;
                 }
-            }, 4000);
+            }, 2000);
+
+            // Add samba rhythm percussion
+            startSambaRhythm(audioContext, masterGain);
+
         } catch (e) {
             console.log('Audio context error:', e);
         }
     }
 
-    function stopBackgroundMusic() {
-        if (oscillator) {
-            oscillator.stop();
-            oscillator = null;
+    function playChord(frequencies, context, destination, duration) {
+        frequencies.forEach((freq, index) => {
+            const osc = context.createOscillator();
+            const gain = context.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, context.currentTime);
+
+            gain.gain.setValueAtTime(0, context.currentTime);
+            gain.gain.linearRampToValueAtTime(0.03, context.currentTime + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(destination);
+
+            osc.start(context.currentTime);
+            osc.stop(context.currentTime + duration);
+        });
+    }
+
+    function startSambaRhythm(context, destination) {
+        // Samba rhythm pattern
+        const sambaPattern = [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75];
+        let beatIndex = 0;
+
+        sambaInterval = setInterval(() => {
+            if (musicPlaying) {
+                // High percussion (agogô sound)
+                playSambaHit(context, destination, 800 + Math.random() * 200, 0.08);
+
+                // Bass drum on beats 1 and 3
+                if (beatIndex % 4 === 0) {
+                    playSambaHit(context, destination, 80, 0.15);
+                }
+
+                beatIndex++;
+            }
+        }, 250); // 240 BPM samba feel
+    }
+
+    function playSambaHit(context, destination, frequency, duration) {
+        const osc = context.createOscillator();
+        const gain = context.createGain();
+        const filter = context.createBiquadFilter();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(frequency, context.currentTime);
+
+        filter.type = 'highpass';
+        filter.frequency.setValueAtTime(frequency * 0.8, context.currentTime);
+
+        gain.gain.setValueAtTime(0.12, context.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + duration);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(destination);
+
+        osc.start(context.currentTime);
+        osc.stop(context.currentTime + duration);
+    }
+
+    function stopBrazilianMusic() {
+        if (sambaInterval) {
+            clearInterval(sambaInterval);
+            sambaInterval = null;
         }
-        if (gainNode) {
-            gainNode = null;
+        if (bossaNovaInterval) {
+            clearInterval(bossaNovaInterval);
+            bossaNovaInterval = null;
+        }
+        if (audioContext) {
+            audioContext.close();
+            audioContext = null;
+        }
+        if (masterGain) {
+            masterGain = null;
         }
     }
 }
@@ -171,44 +244,163 @@ function playSound(type) {
     if (!soundEnabled) return;
 
     const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    const oscillator = audioContext.createOscillator();
-    const gainNode = audioContext.createGain();
 
-    oscillator.connect(gainNode);
-    gainNode.connect(audioContext.destination);
-
-    // Different sounds for different types
+    // Different Brazilian-themed sounds for different types
     switch(type) {
-        case 'ocean':
-            oscillator.frequency.value = 150;
-            oscillator.type = 'sine';
+        case 'samba':
+            playSambaSound(audioContext);
             break;
-        case 'city':
-            oscillator.frequency.value = 400;
-            oscillator.type = 'square';
+        case 'beach':
+            playBeachSound(audioContext);
             break;
         case 'waterfall':
-            oscillator.frequency.value = 800;
-            oscillator.type = 'sine';
+            playWaterfallSound(audioContext);
             break;
-        case 'jungle':
-        case 'rainforest':
-            oscillator.frequency.value = 300;
-            oscillator.type = 'triangle';
+        case 'carnival':
+            playCarnivalSound(audioContext);
             break;
         case 'yum':
-            oscillator.frequency.value = 600;
-            oscillator.type = 'sine';
+            playYumSound(audioContext);
             break;
         default:
-            oscillator.frequency.value = 440;
+            playSambaSound(audioContext);
+    }
+}
+
+function playSambaSound(context) {
+    // Quick samba percussion riff
+    const times = [0, 0.1, 0.2, 0.3];
+    const frequencies = [800, 1000, 900, 1100];
+
+    times.forEach((time, i) => {
+        const osc = context.createOscillator();
+        const gain = context.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(frequencies[i], context.currentTime + time);
+
+        gain.gain.setValueAtTime(0.15, context.currentTime + time);
+        gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + time + 0.15);
+
+        osc.connect(gain);
+        gain.connect(context.destination);
+
+        osc.start(context.currentTime + time);
+        osc.stop(context.currentTime + time + 0.15);
+    });
+}
+
+function playBeachSound(context) {
+    // Ocean wave sound
+    const osc = context.createOscillator();
+    const gain = context.createGain();
+    const filter = context.createBiquadFilter();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(100, context.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(50, context.currentTime + 0.5);
+
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(400, context.currentTime);
+
+    gain.gain.setValueAtTime(0.12, context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.5);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(context.destination);
+
+    osc.start(context.currentTime);
+    osc.stop(context.currentTime + 0.5);
+}
+
+function playWaterfallSound(context) {
+    // Rushing water sound
+    const bufferSize = context.sampleRate * 0.4;
+    const buffer = context.createBuffer(1, bufferSize, context.sampleRate);
+    const data = buffer.getChannelData(0);
+
+    for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * 0.3;
     }
 
-    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
-    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+    const source = context.createBufferSource();
+    const filter = context.createBiquadFilter();
+    const gain = context.createGain();
 
-    oscillator.start(audioContext.currentTime);
-    oscillator.stop(audioContext.currentTime + 0.3);
+    source.buffer = buffer;
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(2000, context.currentTime);
+    filter.Q.setValueAtTime(0.5, context.currentTime);
+
+    gain.gain.setValueAtTime(0.2, context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.4);
+
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(context.destination);
+
+    source.start(context.currentTime);
+    source.stop(context.currentTime + 0.4);
+}
+
+function playCarnivalSound(context) {
+    // Festive carnival whistle + percussion
+    const whistle = context.createOscillator();
+    const whistleGain = context.createGain();
+
+    whistle.type = 'sine';
+    whistle.frequency.setValueAtTime(1500, context.currentTime);
+    whistle.frequency.exponentialRampToValueAtTime(2000, context.currentTime + 0.1);
+    whistle.frequency.exponentialRampToValueAtTime(1500, context.currentTime + 0.2);
+
+    whistleGain.gain.setValueAtTime(0.2, context.currentTime);
+    whistleGain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.3);
+
+    whistle.connect(whistleGain);
+    whistleGain.connect(context.destination);
+
+    whistle.start(context.currentTime);
+    whistle.stop(context.currentTime + 0.3);
+
+    // Add some percussion hits
+    [0.1, 0.2, 0.3].forEach(time => {
+        const drum = context.createOscillator();
+        const drumGain = context.createGain();
+
+        drum.type = 'triangle';
+        drum.frequency.setValueAtTime(200, context.currentTime + time);
+
+        drumGain.gain.setValueAtTime(0.15, context.currentTime + time);
+        drumGain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + time + 0.08);
+
+        drum.connect(drumGain);
+        drumGain.connect(context.destination);
+
+        drum.start(context.currentTime + time);
+        drum.stop(context.currentTime + time + 0.08);
+    });
+}
+
+function playYumSound(context) {
+    // Happy eating sound - ascending cheerful notes
+    const notes = [523.25, 659.25, 783.99]; // C, E, G
+    notes.forEach((freq, i) => {
+        const osc = context.createOscillator();
+        const gain = context.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, context.currentTime + i * 0.08);
+
+        gain.gain.setValueAtTime(0.12, context.currentTime + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + i * 0.08 + 0.2);
+
+        osc.connect(gain);
+        gain.connect(context.destination);
+
+        osc.start(context.currentTime + i * 0.08);
+        osc.stop(context.currentTime + i * 0.08 + 0.2);
+    });
 }
 
 function playClickSound() {

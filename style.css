@@ -745,3 +745,178 @@ body {
         transform: translate(-20px, 20px) rotate(240deg);
     }
 }
+
+/* ============================================
+   CARNIVAL SPECIAL STYLING
+   ============================================ */
+
+.carnival-week {
+    background: linear-gradient(135deg, #fff9c4 0%, #ffecb3 100%);
+    border-radius: 20px;
+    padding: var(--spacing-md);
+    margin: var(--spacing-lg) 0;
+    box-shadow: 0 8px 30px rgba(255, 193, 7, 0.3);
+}
+
+.carnival-week .week-title {
+    color: #f57f17;
+    font-size: 2.5rem;
+    text-align: center;
+    border: none;
+    padding: 0;
+    animation: carnival-pulse 2s ease-in-out infinite;
+}
+
+@keyframes carnival-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.carnival-card {
+    background: linear-gradient(135deg, #fff 0%, #fffde7 100%);
+    border-left-color: #ffd700 !important;
+    border-left-width: 8px !important;
+}
+
+.carnival-card:hover {
+    transform: translateX(10px) scale(1.02);
+    box-shadow: 0 10px 40px rgba(255, 215, 0, 0.4);
+}
+
+.tag-party { background: #fff59d; color: #f57f17; }
+.tag-samba { background: #ffccbc; color: #e64a19; }
+.tag-relax { background: #c5e1a5; color: #558b2f; }
+.tag-hiking { background: #bcaaa4; color: #5d4037; }
+.tag-surf { background: #b3e5fc; color: #01579b; }
+
+/* ============================================
+   PACKING LIST SECTION
+   ============================================ */
+
+.packing-list {
+    background: linear-gradient(180deg, var(--white) 0%, var(--pale-green) 50%, var(--white) 100%);
+    padding: var(--spacing-xl) 0;
+}
+
+.packing-categories {
+    display: grid;
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+.packing-category {
+    background: var(--white);
+    border-radius: 20px;
+    padding: var(--spacing-md);
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.packing-category:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(45, 80, 22, 0.2);
+}
+
+.category-title {
+    font-size: 1.8rem;
+    color: var(--primary-green);
+    margin-bottom: var(--spacing-md);
+    border-bottom: 3px solid var(--accent-green);
+    padding-bottom: var(--spacing-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.packing-items {
+    display: grid;
+    gap: var(--spacing-sm);
+}
+
+.packing-item {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: var(--spacing-sm);
+    align-items: start;
+    padding: var(--spacing-sm);
+    border-radius: 10px;
+    transition: background 0.2s ease;
+}
+
+.packing-item:hover {
+    background: var(--pale-green);
+}
+
+.item-icon {
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.item-name {
+    font-weight: 600;
+    color: var(--text-dark);
+    grid-column: 2;
+}
+
+.item-note {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    grid-column: 2;
+    font-style: italic;
+}
+
+.packing-tips-box {
+    background: linear-gradient(135deg, var(--accent-green), var(--light-green));
+    color: var(--white);
+    padding: var(--spacing-md);
+    border-radius: 20px;
+    margin-top: var(--spacing-lg);
+    box-shadow: 0 6px 25px rgba(45, 80, 22, 0.3);
+}
+
+.packing-tips-box h3 {
+    font-size: 1.8rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--white);
+}
+
+.packing-tips-box ul {
+    list-style: none;
+    padding: 0;
+}
+
+.packing-tips-box li {
+    padding: var(--spacing-xs) 0;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.packing-tips-box li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+    color: var(--brazil-yellow);
+}
+
+.packing-tips-box strong {
+    color: var(--brazil-yellow);
+}
+
+/* ============================================
+   RESPONSIVE UPDATES FOR NEW SECTIONS
+   ============================================ */
+
+@media (max-width: 768px) {
+    .carnival-week .week-title {
+        font-size: 2rem;
+    }
+
+    .packing-item {
+        grid-template-columns: 35px 1fr;
+    }
+
+    .item-icon {
+        font-size: 1.2rem;
+    }
+}
